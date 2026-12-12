@@ -4,6 +4,7 @@ import { createServer } from 'node:http'
 import { extname, join, resolve, sep } from 'node:path'
 
 const root = resolve('dist')
+const assetsRoot = join(root, 'assets') + sep
 const port = Number(process.env.PORT) || 4173
 
 const types = {
@@ -58,7 +59,7 @@ const server = createServer(async (req, res) => {
 
   let info = await fileAt(file)
 
-  if (!info && extname(pathname)) {
+  if (!info && (pathname.startsWith('/assets/') || extname(pathname))) {
     res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' })
     res.end('Not found')
     return
@@ -83,7 +84,7 @@ const server = createServer(async (req, res) => {
     'X-Content-Type-Options': 'nosniff',
   }
 
-  if (pathname.startsWith('/assets/')) {
+  if (file.startsWith(assetsRoot)) {
     headers['Cache-Control'] = 'public, max-age=31536000, immutable'
   }
 
@@ -94,7 +95,9 @@ const server = createServer(async (req, res) => {
     return
   }
 
-  createReadStream(file).pipe(res)
+  const stream = createReadStream(file)
+  stream.on('error', () => res.destroy())
+  stream.pipe(res)
 })
 
 server.listen(port, '0.0.0.0', () => {
