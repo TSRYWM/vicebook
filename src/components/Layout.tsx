@@ -13,6 +13,7 @@ import {
   EyeIcon,
   EyeOffIcon,
   GemIcon,
+  HeartIcon,
   ListIcon,
   MapIcon,
   ResetIcon,
@@ -70,6 +71,7 @@ const pages = [
   { to: '/leonida', label: 'Leonida' },
   { to: '/collectibles', label: 'Collectibles' },
   { to: '/completion', label: '100% completion' },
+  { to: '/support', label: 'Support' },
 ]
 
 export function Layout() {
@@ -414,6 +416,11 @@ export function Layout() {
                 </div>
               )}
             </div>
+
+            <Link to="/support" className="support-pill" title="Support Vicebook">
+              <HeartIcon width={15} height={15} />
+              <span>Support</span>
+            </Link>
           </div>
         </header>
 

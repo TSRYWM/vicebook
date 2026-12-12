@@ -242,6 +242,14 @@ export function MinusIcon(props: IconProps) {
   )
 }
 
+export function HeartIcon(props: IconProps) {
+  return (
+    <svg {...base} {...props}>
+      <path d="M12 20.4S3.6 15.1 3.6 9.4A4.6 4.6 0 0 1 12 6.6a4.6 4.6 0 0 1 8.4 2.8c0 5.7-8.4 11-8.4 11Z" />
+    </svg>
+  )
+}
+
 export function LayersIcon(props: IconProps) {
   return (
     <svg {...base} {...props}>

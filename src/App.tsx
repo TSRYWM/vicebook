@@ -7,6 +7,7 @@ import { MissionDetail } from './pages/MissionDetail'
 import { Leonida } from './pages/Leonida'
 import { Collectibles } from './pages/Collectibles'
 import { Completion } from './pages/Completion'
+import { Support } from './pages/Support'
 
 function App() {
   return (
@@ -20,6 +21,7 @@ function App() {
             <Route path="leonida" element={<Leonida />} />
             <Route path="collectibles" element={<Collectibles />} />
             <Route path="completion" element={<Completion />} />
+            <Route path="support" element={<Support />} />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Route>
         </Routes>
