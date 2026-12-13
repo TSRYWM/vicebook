@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "start": "node server.mjs"
+    "start": "node server.mjs",
+    "stripe:link": "node scripts/stripe-donation-link.mjs"
   },
   "dependencies": {
     "react": "^19.3.1",

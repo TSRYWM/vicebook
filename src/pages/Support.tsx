@@ -1,5 +1,11 @@
 import { useEffect, useRef, useState } from 'react'
-import { cardDonationUrl, cryptoDonations, type DonationCoin } from '../data/support'
+import { useSearchParams } from 'react-router-dom'
+import {
+  cardDonationUrl,
+  cryptoDonations,
+  isCardGiftOpen,
+  type DonationCoin,
+} from '../data/support'
 import { notify } from '../lib/toast'
 import { copyText } from '../lib/clipboard'
 import {
@@ -69,7 +75,9 @@ function CoinCard({ coin }: { coin: DonationCoin }) {
 }
 
 export function Support() {
-  const cardReady = cardDonationUrl.trim().startsWith('https://')
+  const cardReady = isCardGiftOpen()
+  const [searchParams] = useSearchParams()
+  const giftThanks = cardReady && searchParams.get('gift') === 'thanks'
 
   return (
     <main className="page">
@@ -84,33 +92,42 @@ export function Support() {
         </div>
       </header>
 
-      <section className="support-lead" aria-label="Ways to give">
-        <div className="card pad support-card">
-          <span className="eyebrow is-plain">Fastest with a card</span>
-          <h2>Card, Apple Pay or Google Pay</h2>
-          {cardReady ? (
-            <>
-              <p>
-                Pick any amount. Stripe runs the payment and sends you a receipt. You do not need
-                an account on this site.
-              </p>
-              <div className="support-card-cta">
-                <a
-                  className="btn btn-primary"
-                  href={cardDonationUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Donate with a card <ArrowUpRightIcon />
-                </a>
-              </div>
-            </>
-          ) : (
-            <p className="support-soon">
-              Card gifts are not open yet. The crypto options below work now.
-            </p>
-          )}
+      {giftThanks ? (
+        <div className="support-thanks" role="status">
+          <CheckIcon />
+          <div>
+            <strong>Thank you</strong>
+            If your payment went through, Stripe will email the receipt. Your gift keeps Vicebook
+            free.
+          </div>
         </div>
+      ) : null}
+
+      <section
+        className={`support-lead${cardReady ? '' : ' is-single'}`}
+        aria-label="About gifts"
+      >
+        {cardReady ? (
+          <div className="card pad support-card">
+            <span className="eyebrow is-plain">Fastest with a card</span>
+            <h2>Card, Apple Pay or Google Pay</h2>
+            <p>
+              Pick an amount on the Stripe page. Stripe runs the payment and sends you a receipt.
+              You do not need an account on this site. Questions or a refund? Use the contact on
+              the receipt.
+            </p>
+            <div className="support-card-cta">
+              <a
+                className="btn btn-primary"
+                href={cardDonationUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Donate with a card <ArrowUpRightIcon />
+              </a>
+            </div>
+          </div>
+        ) : null}
 
         <div className="card pad support-promise">
           <span className="eyebrow is-plain">What stays free</span>
@@ -162,7 +179,7 @@ export function Support() {
           <h2 className="section-title" id="costs-title">
             What a gift pays for
           </h2>
-          <HeartIcon width={16} height={16} style={{ color: 'var(--pink)' }} />
+          <span className="chip">Always optional</span>
         </div>
         <div className="support-costs">
           <div className="cost-row">
@@ -211,15 +228,17 @@ export function Support() {
           <div>
             <dt>Do I need an account?</dt>
             <dd>
-              No. A card gift needs a card and an email for the receipt. Crypto needs no account at
-              all.
+              {cardReady
+                ? 'No. A card gift needs a card and an email for the receipt. Crypto needs no account at all.'
+                : 'No. Crypto needs no account at all.'}
             </dd>
           </div>
           <div>
             <dt>Can I get the money back?</dt>
             <dd>
-              Ask me and I can send a card gift back. A crypto gift cannot be reversed, so send
-              only what you are happy to give.
+              {cardReady
+                ? 'Use the contact on your Stripe receipt. I can send a card gift back. A crypto gift cannot be reversed, so send only what you are happy to give.'
+                : 'Crypto gifts cannot be reversed. Send only what you are happy to give.'}
             </dd>
           </div>
           <div>
@@ -237,7 +256,11 @@ export function Support() {
           Vicebook is an unofficial fan project. Not affiliated with Rockstar Games. Gifts are
           voluntary and buy no content.
         </p>
-        <p>Card gifts are handled by Stripe. Crypto gifts go straight to the wallet shown.</p>
+        <p>
+          {cardReady
+            ? 'Card gifts are handled by Stripe. Crypto gifts go straight to the wallet shown.'
+            : 'Crypto gifts go straight to the wallet shown.'}
+        </p>
       </footer>
     </main>
   )

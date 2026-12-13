@@ -417,7 +417,12 @@ export function Layout() {
               )}
             </div>
 
-            <Link to="/support" className="support-pill" title="Support Vicebook">
+            <Link
+              to="/support"
+              className={`support-pill${location.pathname === '/support' ? ' is-active' : ''}`}
+              title="Support Vicebook"
+              aria-current={location.pathname === '/support' ? 'page' : undefined}
+            >
               <HeartIcon width={15} height={15} />
               <span>Support</span>
             </Link>
